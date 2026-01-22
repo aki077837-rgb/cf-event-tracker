@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CrossFire Legends Event Manager</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: white;
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: #020617;
+      border-radius: 16px;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      color: #fb923c;
+    }
+    .account {
+      background: #020617;
+      border: 1px solid #1e293b;
+      padding: 10px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      border-radius: 8px;
+      border: none;
+      margin-top: 6px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      font-size: 16px;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+    .start { background: #fb923c; }
+    .stop { background: #dc2626; color: white; }
+    .log {
+      background: black;
+      padding: 10px;
+      height: 120px;
+      overflow-y: auto;
+      font-size: 12px;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>CrossFire Legends</h1>
+    <p style="text-align:center;color:#94a3b8;">Event Manager</p>
+
+    <div id="accounts"></div>
+
+    <button class="start" onclick="start()">🚀 Start Session</button>
+    <button class="stop" onclick="stop()">⛔ Stop</button>
+
+    <div class="log" id="log">Ready…</div>
+  </div>
+
+  <script>
+    const accounts = ["E0","E1","E2","E3","E4"];
+    const container = document.getElementById("accounts");
+    const log = document.getElementById("log");
+
+    accounts.forEach(a => {
+      container.innerHTML += `
+        <div class="account">
+          <strong>${a}</strong>
+          <input type="number" placeholder="Points earned" />
+        </div>`;
+    });
+
+    function start() {
+      log.innerHTML = "Session started<br>";
+    }
+    function stop() {
+      log.innerHTML += "Session stopped<br>";
+    }
+  </script>
+</body>
+</html>
